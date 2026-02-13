@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>For My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(-45deg, #ff758c, #ff7eb3, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradient 12s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+        
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%
+            }
+            50% {
+                background-position: 100% 50%
+            }
+            100% {
+                background-position: 0% 50%
+            }
+        }
+        
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .page.active {
+            display: flex;
+            animation: fade 1s ease;
+        }
+        
+        @keyframes fade {
+            from {
+                opacity: 0
+            }
+            to {
+                opacity: 1
+            }
+        }
+        
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            transform: scale(1.1);
+        }
+        
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+        }
+        
+        #noBtn {
+            background: #333;
+            color: white;
+            position: absolute;
+        }
+        
+        img.gif {
+            width: 200px;
+            margin: 20px
+        }
+        /* Message area below question */
+        
+        #messageArea {
+            margin-top: 15px;
+            font-size: 18px;
+            line-height: 1.4;
+            color: #fff9f9;
+        }
+        /* Envelope */
+        
+        .envelope {
+            width: 320px;
+            height: 220px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 10px;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f8c8dc;
+            clip-path: polygon(0 0, 100% 0, 50% 60%);
+            transform-origin: top;
+            transition: 1s;
+        }
+        
+        .crest {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: red;
+            border-radius: 50%;
+            border: 2px solid gold;
+        }
+        /* Letter inside */
+        
+        .letter {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            background: #fef4e2;
+            color: black;
+            top: 5%;
+            left: 5%;
+            border-radius: 10px;
+            padding: 20px;
+            overflow: auto;
+            display: none;
+            font-family: 'Parisienne', cursive;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+        /* Gallery */
+        
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .photo {
+            width: 130px;
+            height: 160px;
+            background: white;
+            padding: 5px;
+            animation: swing 3s infinite alternate ease-in-out;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @keyframes swing {
+            from {
+                transform: rotate(-5deg)
+            }
+            to {
+                transform: rotate(5deg)
+            }
+        }
+        /* Memory Game */
+        
+        .game {
+            display: grid;
+            grid-template-columns: repeat(6, 90px);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            width: 90px;
+            height: 90px;
+            background: white;
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            cursor: pointer;
+            border-radius: 8px;
+            user-select: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="music" loop>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+        <h1>Can you be my Valentine, My Love? 💕</h1>
+        <img id="reactionGif" class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+        <div>
+            <button id="yesBtn" onclick="yesClicked()">YES ❤️</button>
+            <button id="noBtn">NO 😏</button>
+        </div>
+        <div id="messageArea"></div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+        <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+        <h2>Click to continue 💋</h2>
+        <button onclick="switchPage('page2','page3')">Continue</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+        <div class="envelope" onclick="openLetter()">
+            <div class="flap" id="flap"></div>
+            <div class="crest"></div>
+            <div class="envelope-body"></div>
+            <div class="letter" id="letter">
+                <h3>Happy Valentine's Day My Love ❤️</h3>
+                <p>
+
+                    I can't believe I'm celebrating Valentine's Day for the first time with my first love. You are the only person in the world that makes me wanna be better for our future babe. You might not notice it but your presence, your love, your smile makes my heart
+                    flutter every single time without failing sweetheart. I am soo lucky to have someone as amazing and as stunning as you in my life. I really wanna experience this whole world with you by my side. This is a special moment for me baby
+                    cause I am with my special person. You know there was a time when I used to think that I won't fall in love with anyone until I've achieved what I want to achieve. I told you babe that I didn't even try this love thing because I had
+                    nothing to provide. But you changed everything. Even though I don't have anything rn you made me feel greedy and want you with all my heart. Even if I could not provide anything except my love, you made me want to make you mine forever
+                    and be greedy. I am really ashamed of myself babe. All the other couples get to spend their time together, go on dates, buy flowers, eat food and all that but I can give you absolutely nothing. Seeing that I feel sorry for you babe
+                    because you deserve everything in the world but because you have such a failure of a boyfriend you get nothing like those things. I am really sorry po. I feel soo horrible because I can give you nothing for now. This is the only regret
+                    I have in our relationship po. I love you with my whole heart but I can not show it with my actions. I have never hated anything else like I hate this fucking distance. I really wish I had the ability to teleport na 😭. I am really
+                    sorry babe that you have someone like me as your boyfriend but I promise you that I will try to give you everything that you deserve in this whole world. That is my goal for the rest of my life. Babe, you have became a part of me that
+                    I can never change. You are my morning, my afternoon, my evening, my night, my dream and my everything. I never believed that I could love anyone like this. I never thought that I could care for someone else like this. I am a really
+                    selfish person babe because before you all I ever wanted was providing for my family and enjoying my life travelling and having fun. I never thought that I will crave for someone presence this much. Words can't describe the love I
+                    hold for you my sweetheart. Believe me when I say this babe - not all the time but sometimes when I look at you, my heart skips a beat. Literally babe. Looking at your face, your smile, your cute appearance makes me feel sooooo good
+                    and blush sooo much. I know its shameless to say this but whenever I see you in sexy outfits I really can't control myself. I lose all of my control over how shameless I am. I never imagined I could say such shameless words that I
+                    say to you. You have truly took out the part of me that even I never knew existed babe. I am really shameless guy that gets horny all the time he sees his girlfriend in sexy outfits but I am like that because its you. I have let down
+                    all of my walls because its you. You have the power to destroy me babe because you have made me want you for the rest of my life. I am a shameless boyfriend but I am your boyfriend hehe. Baby girl, this valentine I can not give you
+                    anything else than my words and these letters but I promise you this babe that all valentine after this I will make them all special. I will make sure to give you everything that I can't rn. I love you with my whole heart sweetheart
+                    and I promise to keep loving you for the rest of my life baby💗
+                </p>
+                <button onclick="switchPage('page3','page4')">Lets continue My Baby Girl 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4 Gallery -->
+    <div class="page" id="page4">
+        <h2>Our Beautiful Memories 📸</h2>
+        <div class="gallery">
+            <div class="photo"><img src="photo1.jpg"></div>
+            <div class="photo"><img src="photo2.png"></div>
+            <div class="photo"><img src="photo3.png"></div>
+            <div class="photo"><img src="photo4.jpg"></div>
+            <div class="photo"><img src="photo5.png"></div>
+            <div class="photo"><img src="photo6.jpg"></div>
+            <div class="photo"><img src="photo7.png"></div>
+            <div class="photo"><img src="photo8.jpg"></div>
+        </div>
+        <button onclick="switchPage('page4','page5')">Lets Keep Going 💖</button>
+    </div>
+
+    <!-- PAGE 5 Memory Game -->
+    <div class="page" id="page5">
+        <h2>Memory Game 🧠💘</h2>
+        <p>Flip cards to match them!</p>
+        <div class="game" id="game"></div>
+    </div>
+
+    <script>
+        let noBtn = document.getElementById("noBtn");
+        let noCount = 0;
+        let messageArea = document.getElementById("messageArea");
+
+        // NO button avoids cursor
+        noBtn.addEventListener("mousemove", function() {
+            let x = Math.random() * (window.innerWidth - 100);
+            let y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        // NO button click reactions
+        noBtn.addEventListener("click", function() {
+            noCount++;
+            if (noCount == 1) {
+                messageArea.innerHTML = 'How dare you?? 😡 <br><img src="https://media.giphy.com/media/3o7TKsQG9hF2Jb4Fuk/giphy.gif" width="100">';
+            } else if (noCount == 2) {
+                messageArea.innerHTML = 'You no love me 😢 <br><img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif" width="100">';
+            } else {
+                messageArea.innerHTML = "You don't have a choice mwhehe 😈 <br><img src='https://media.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.gif' width='100'>";
+            }
+        });
+
+        // YES flow
+        function yesClicked() {
+            document.getElementById("music").play();
+            switchPage('page1', 'page2');
+        }
+
+        // Generic page switch
+        function switchPage(hide, show) {
+            document.getElementById(hide).classList.remove("active");
+            document.getElementById(show).classList.add("active");
+        }
+
+        // Envelope open
+        function openLetter() {
+            document.getElementById("flap").style.transform = "rotateX(180deg)";
+            document.getElementById("letter").style.display = "block";
+        }
+
+        // Memory game
+        let emojis = ["💖", "💖", "💕", "💕", "💘", "💘", "❤️", "❤️", "🐱", "🐱", "🌟", "🌟"];
+        let shuffled = emojis.sort(() => 0.5 - Math.random());
+        let game = document.getElementById("game");
+        let first = null;
+        let second = null;
+        shuffled.forEach(e => {
+            let card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = "?";
+            card.addEventListener("click", () => {
+                if (card.innerHTML == "?") {
+                    card.innerHTML = e;
+                    if (!first) {
+                        first = card;
+                    } else if (!second) {
+                        second = card;
+                        check();
+                    }
+                }
+            });
+            game.appendChild(card);
+        });
+
+        function check() {
+            if (first.innerHTML === second.innerHTML) {
+                first = null;
+                second = null;
+            } else {
+                setTimeout(() => {
+                    first.innerHTML = "?";
+                    second.innerHTML = "?";
+                    first = null;
+                    second = null;
+                }, 700);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
